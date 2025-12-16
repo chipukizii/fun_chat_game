@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Roast / 💖 Compliment umbwazone🔥</title>
+    <style>
+        /* General body styling */
+        body {
+            text-align: center; 
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 50px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #333;
+            text-shadow: 1px 1px 2px #fff;
+        }
+
+        label, select {
+            font-size: 1rem;
+            margin: 10px;
+        }
+
+        select {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 2px solid #ff7f50;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        select:focus {
+            border-color: #ff4500;
+            box-shadow: 0 0 5px #ff7f50;
+        }
+
+        div button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #fff;
+            background: #ff7f50;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        div button:hover {
+            background: #ff4500;
+            transform: translateY(-2px);
+        }
+
+        div button:active {
+            background: #ff6347;
+            transform: translateY(1px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        #result {
+            margin-top: 30px; 
+            font-size: 1.2rem; 
+            font-weight: bold;
+            color: #333;
+            min-height: 50px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            max-width: 90%;
+            word-wrap: break-word;
+        }
+
+        #funImage {
+            margin-top: 20px;
+            max-width: 90%;
+            height: auto;
+            border: 3px solid #ff7f50;
+            border-radius: 15px;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        #funImage:hover {
+            transform: scale(1.02);
+        }
+
+        /* CSS spinning loader */
+        #loading {
+            display: none;
+            margin: 20px auto;
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #ff4500;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            div button, select {
+                width: 80%;
+                font-size: 1rem;
+            }
+
+            #result {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔥 Roast / 💖 Compliment Generator 🔥</h1>
+
+    <label for="gender">Select Gender:</label>
+    <select id="gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+
+    <div>
+        <button id="funBtn">Click Me!</button>
+        <button id="funImageBtn">Generate Image</button>
+    </div>
+
+    <!-- Spinning loader -->
+    <div id="loading"></div>
+
+    <div id="result"></div>
+    <img id="funImage" src="" alt="Fun Image" style="display:none;">
+
+    <script>
+        const btn = document.getElementById("funBtn");
+        const imgBtn = document.getElementById("funImageBtn");
+        const result = document.getElementById("result");
+        const funImage = document.getElementById("funImage");
+        const loading = document.getElementById("loading");
+
+        btn.addEventListener("click", () => {
+            const gender = document.getElementById("gender").value;
+            result.innerHTML = "";
+            funImage.style.display = "none";
+            loading.style.display = "block";
+
+            fetch(`/fun/generate/?gender=${gender}`)
+                .then(response => response.json())
+                .then(data => {
+                    loading.style.display = "none";
+                    result.innerHTML = `${data.emoji} ${data.text}`;
+                })
+                .catch(() => {
+                    loading.style.display = "none";
+                    result.innerHTML = "Oops, something went wrong 😅";
+                });
+        });
+
+        imgBtn.addEventListener("click", () => {
+            const gender = document.getElementById("gender").value;
+            result.innerHTML = "";
+            loading.style.display = "block";
+
+            funImage.src = `/fun/generate/image/?gender=${gender}&t=${Date.now()}`;
+            funImage.onload = () => {
+                loading.style.display = "none";
+                funImage.style.display = "block";
+            };
+            funImage.onerror = () => {
+                loading.style.display = "none";
+                result.innerHTML = "Oops, image failed 😅";
+            };
+        });
+    </script>
+
+</body>
+</html>
